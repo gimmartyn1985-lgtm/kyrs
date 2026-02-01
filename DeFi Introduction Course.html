@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Введение в DeFi - Интерактивный курс</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --text: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --border: #334155;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 12px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            color: rgba(255,255,255, 0.9);
+        }
+
+        .course-wrapper {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .sidebar {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 20px;
+            height: fit-content;
+            border: 1px solid var(--border);
+            position: sticky;
+            top: 20px;
+        }
+
+        .sidebar h3 {
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            color: var(--primary);
+        }
+
+        .lesson-nav {
+            list-style: none;
+        }
+
+        .lesson-nav li {
+            margin-bottom: 8px;
+        }
+
+        .lesson-nav button {
+            width: 100%;
+            padding: 10px;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            text-align: left;
+            border-radius: 6px;
+            transition: all 0.3s;
+            font-size: 0.95em;
+        }
+
+        .lesson-nav button:hover {
+            background: var(--border);
+            color: var(--text);
+        }
+
+        .lesson-nav button.active {
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+
+        .main-content {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 30px;
+            border: 1px solid var(--border);
+        }
+
+        .lesson {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .lesson.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .lesson h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+
+        .lesson h3 {
+            color: var(--text);
+            margin-top: 25px;
+            margin-bottom: 12px;
+            font-size: 1.3em;
+        }
+
+        .lesson p {
+            margin-bottom: 15px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .lesson ul, .lesson ol {
+            margin-left: 25px;
+            margin-bottom: 15px;
+        }
+
+        .lesson li {
+            margin-bottom: 10px;
+            color: var(--text-secondary);
+        }
+
+        .lesson strong {
+            color: var(--text);
+        }
+
+        .highlight-box {
+            background: rgba(99, 102, 241, 0.1);
+            border-left: 4px solid var(--primary);
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 6px;
+        }
+
+        .warning-box {
+            background: rgba(245, 158, 11, 0.1);
+            border-left: 4px solid var(--warning);
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 6px;
+        }
+
+        .success-box {
+            background: rgba(16, 185, 129, 0.1);
+            border-left: 4px solid var(--success);
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 6px;
+        }
+
+        .danger-box {
+            background: rgba(239, 68, 68, 0.1);
+            border-left: 4px solid var(--danger);
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 6px;
+        }
+
+        .example-block {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .example-block h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .quiz-question {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .quiz-question p {
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .quiz-option {
+            padding: 12px;
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.3s;
+            text-align: left;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .quiz-option.correct {
+            background: rgba(16, 185, 129, 0.2);
+            border-color: var(--success);
+            color: var(--success);
+        }
+
+        .quiz-option.incorrect {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg);
+        }
+
+        table th {
+            background: var(--border);
+            padding: 12px;
+            text-align: left;
+            color: var(--text);
+        }
+
+        table td {
+            padding: 12px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        table tr:hover {
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        button.btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 1em;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background: var(--border);
+            color: var(--text);
+        }
+
+        .btn-secondary:hover {
+            background: #475569;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .completion-status {
+            display: inline-block;
+            padding: 6px 12px;
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--success);
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-left: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .course-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: relative;
+                top: 0;
+            }
+
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .main-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📚 Введение в DeFi</h1>
+        <p>Интерактивный курс по децентрализованным финансам</p>
+    </div>
+
+    <div class="container">
+        <div style="margin-bottom: 20px;">
+            <p style="color: var(--text-secondary); margin-bottom: 10px;">Общий прогресс курса:</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+            </div>
+            <p style="color: var(--text-secondary); font-size: 0.9em;" id="progressText">Урок 1 из 6</p>
+        </div>
+
+        <div class="course-wrapper">
+            <div class="sidebar">
+                <h3>📖 Уроки</h3>
+                <ul class="lesson-nav">
+                    <li><button class="lesson-btn active" data-lesson="0">1. Что такое DeFi?</button></li>
+                    <li><button class="lesson-btn" data-lesson="1">2. Smart Contracts</button></li>
+                    <li><button class="lesson-btn" data-lesson="2">3. Децентрализованные биржи (DEX)</button></li>
+                    <li><button class="lesson-btn" data-lesson="3">4. Кредитование & Займы</button></li>
+                    <li><button class="lesson-btn" data-lesson="4">5. Yield Farming</button></li>
+                    <li><button class="lesson-btn" data-lesson="5">6. Риски в DeFi</button></li>
+                </ul>
+            </div>
+
+            <div class="main-content">
+                <!-- LESSON 1: ЧТО ТАКОЕ DEFI -->
+                <div class="lesson active" id="lesson-0">
+                    <h2>1. Что такое DeFi? 🚀</h2>
+                    
+                    <p><strong>DeFi (Decentralized Finance)</strong> — это новое финансовое движение, которое создаёт открытую для всех финансовую систему без посредников вроде банков и брокеров.</p>
+
+                    <h3>Основные идеи DeFi:</h3>
+                    <ul>
+                        <li><strong>Отсутствие посредников:</strong> Вы торгуете напрямую с другими людьми, без банков</li>
+                        <li><strong>Открытость:</strong> Любой может использовать DeFi приложения (dApps)</li>
+                        <li><strong>Прозрачность:</strong> Все транзакции видны на блокчейне</li>
+                        <li><strong>Программируемость:</strong> Финансовые правила написаны в кодe (smart contracts)</li>
+                    </ul>
+
+                    <div class="highlight-box">
+                        <strong>💡 Пример:</strong> Вместо депозита в банке, который платит 2% годовых, вы даёте криптовалюту в DeFi протокол и получаете 5-20% годовых. Всё автоматически, без звонков менеджерам!
+                    </div>
+
+                    <h3>DeFi vs Традиционный банк:</h3>
+                    <div class="table-wrap">
+                        <table>
+                            <tr>
+                                <th>Параметр</th>
+                                <th>Традиционный банк</th>
+                                <th>DeFi</th>
+                            </tr>
+                            <tr>
+                                <td>Часы работы</td>
+                                <td>9:00-17:00 по-будням</td>
+                                <td>24/7 (365 дней)</td>
+                            </tr>
+                            <tr>
+                                <td>Комиссии</td>
+                                <td>1-5% за услуги</td>
+                                <td>0.1-0.5% за транзакции</td>
+                            </tr>
+                            <tr>
+                                <td>Доступность</td>
+                                <td>Нужны документы, кредит-история</td>
+                                <td>Только кошелек</td>
+                            </tr>
+                            <tr>
+                                <td>Скорость</td>
+                                <td>3-5 дней перевод</td>
+                                <td>Минуты или часы</td>
+                            </tr>
+                            <tr>
+                                <td>Прозрачность</td>
+                                <td>Закрытая система</td>
+                                <td>Открытый код, видны все правила</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <h3>История DeFi:</h3>
+                    <ul>
+                        <li><strong>2011:</strong> Первые попытки создать децентрализованные финансы</li>
+                        <li><strong>2015:</strong> Запуск Ethereum (платформа для smart contracts)</li>
+                        <li><strong>2018:</strong> Первые успешные DeFi протоколы (Compound, MakerDAO)</li>
+                        <li><strong>2020:</strong> Взрыв популярности DeFi (TVL вырос с $500M до $1B+)</li>
+                        <li><strong>2024-2026:</strong> Зрелость индустрии, более $100B в DeFi</li>
+                    </ul>
+
+                    <div class="quiz-question">
+                        <p>❓ Быстрый тест: Главная разница между DeFi и банком это:</p>
+                        <div class="quiz-options">
+                            <button class="quiz-option" onclick="checkAnswer(0, 'correct')">✓ Отсутствие посредников</button>
+                            <button class="quiz-option" onclick="checkAnswer(0, 'incorrect')">✗ Всё одно и то же, просто с блокчейном</button>
+                            <button class="quiz-option" onclick="checkAnswer(0, 'incorrect')">✗ DeFi всегда платит меньше процентов</button>
+                        </div>
+                    </div>
+
+                    <div class="btn-group">
+                        <button class="btn btn-secondary" onclick="prevLesson()">← Назад</button>
+                        <button class="btn btn-primary" onclick="nextLesson()">Далее →</button>
+                    </div>
+                </div>
+
+                <!-- LESSON 2: SMART CONTRACTS -->
+                <div class="lesson" id="lesson-1">
+                    <h2>2. Smart Contracts 🔐</h2>
+                    
+                    <p><strong>Smart Contract</strong> (умный контракт) — это программа, которая выполняется на блокчейне и автоматически исполняет условия, когда они выполнены.</p>
+
+                    <h3>Как работает Smart Contract?</h3>
+                    <div class="example-block">
+                        <h4>Пример: Кредит в DeFi</h4>
+                        <p>Условие: "Если Alice депозит 1 ETH → она получает 5% годовых автоматически"</p>
+                        <p>Smart Contract:</p>
+                        <pre>ЕСЛ depozit ETH
+    ТО начислить процент каждый день
+    ТО выплатить при выводе
+    КОНЕЦ</pre>
+                    </div>
+
+                    <h3>Главные характеристики:</h3>
+                    <ul>
+                        <li><strong>Автоматизация:</strong> Исполняется без участия людей</li>
+                        <li><strong>Прозрачность:</strong> Код виден всем (open-source)</li>
+                        <li><strong>Неизменяемость:</strong> Нельзя изменить после развёртывания</li>
+                        <li><strong>Надёжность:</strong> Код работает точно как написан</li>
+                    </ul>
+
+                    <div class="highlight-box">
+                        <strong>💡 Аналогия:</strong> Smart Contract это как торговый автомат. Вы кладёте монету (условие выполнено) → автомат автоматически выдаёт напиток (контракт исполняется).
+                    </div>
+
+                    <h3>Популярные примеры Smart Contracts в DeFi:</h3>
+                    <ul>
+                        <li><strong>Uniswap:</strong> Контракт для торговли криптовалютами (DEX)</li>
+                        <li><strong>Aave:</strong> Контракт для кредитования и займов</li>
+                        <li><strong>Curve Finance:</strong> Контракт для стейблкойн пулов</li>
+                        <li><strong>MakerDAO:</strong> Контракт для создания децентрализованного доллара (DAI)</li>
+                    </ul>
+
+                    <h3>Язык программирования:</h3>
+                    <p><strong>Solidity</strong> — основной язык для писания smart contracts на Ethereum. Похож на JavaScript, но работает на блокчейне.</p>
+
+                    <div class="warning-box">
+                        <strong>⚠️ Важно:</strong> Если в коде есть ошибка, деньги могут быть потеряны! Поэтому важные контракты проходят аудит специалистов.
+                    </div>
+
+                    <div class="quiz-question">
+                        <p>❓ Smart Contract это:</p>
+                        <div class="quiz-options">
+                            <button class="quiz-option" onclick="checkAnswer(1, 'correct')">✓ Автоматическая программа на блокчейне</button>
+                            <button class="quiz-option" onclick="checkAnswer(1, 'incorrect')">✗ Контракт подписанный на бумаге</button>
+                            <button class="quiz-option" onclick="checkAnswer(1, 'incorrect')">✗ Специальное соглашение с биржей</button>
+                        </div>
+                    </div>
+
+                    <div class="btn-group">
+                        <button class="btn btn-secondary" onclick="prevLesson()">← Назад</button>
+                        <button class="btn btn-primary" onclick="nextLesson()">Далее →</button>
+                    </div>
+                </div>
+
+                <!-- LESSON 3: DEX -->
+                <div class="lesson" id="lesson-2">
+                    <h2>3. Децентрализованные биржи (DEX) 💱</h2>
+                    
+                    <p><strong>DEX (Decentralized Exchange)</strong> — это биржа без центрального сервера. Вы торгуете напрямую, используя smart contracts.</p>
+
+                    <h3>DEX vs Централизованная биржа:</h3>
+                    <div class="table-wrap">
+                        <table>
+                            <tr>
+                                <th>Параметр</th>
+                                <th>DEX (Uniswap, Curve)</th>
+                                <th>CEX (Binance, Kraken)</th>
+                            </tr>
+                            <tr>
+                                <td>Контроль</td>
+                                <td>Вы управляете ключами</td>
+                                <td>Биржа управляет вашими деньгами</td>
+                            </tr>
+                            <tr>
+                                <td>КYC</td>
+                                <td>Не требуется</td>
+                                <td>Требуется паспорт, документы</td>
+                            </tr>
+                            <tr>
+                                <td>Безопасность</td>
+                                <td>Полная (ваш кошелек)</td>
+                                <td>Риск хака биржи</td>
+                            </tr>
+                            <tr>
+                                <td>Скорость</td>
+                                <td>Зависит от блокчейна</td>
+                                <td>Очень быстро</td>
+                            </tr>
+                            <tr>
+                                <td>Объём</td>
+                                <td>Меньше (развивается)</td>
+                                <td>Огромный объём</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <h3>Как работает DEX? (Liquidity Pools)</h3>
+                    <p>DEX не имеет порядков покупки/продажи. Вместо этого используются <strong>Liquidity Pools</strong> (пулы ликвидности).</p>
+                    
+                    <div class="example-block">
+                        <h4>Пример: Uniswap ETH/USDC пул</h4>
+                        <p>• В пуле: 1000 ETH + 2,000,000 USDC</p>
+                        <p>• Вы хотите купить 1 ETH</p>
+                        <p>• Контракт считает цену: 1 ETH = 2000 USDC</p>
+                        <p>• Вы отправляете 2000 USDC → получаете 1 ETH</p>
+                        <p>• Теперь в пуле: 999 ETH + 2,002,000 USDC</p>
+                    </div>
+
+                    <h3>Популярные DEX:</h3>
+                    <ul>
+                        <li><strong>Uniswap:</strong> Самая большая DEX по объёму</li>
+                        <li><strong>Curve Finance:</strong> Специализирована на стейблкойнах</li>
+                        <li><strong>SushiSwap:</strong> Форк Uniswap с альтернативным токеном</li>
+                        <li><strong>1inch:</strong> Агрегатор лучших цен</li>
+                    </ul>
+
+                    <div class="success-box">
+                        <strong>✅ Преимущества DEX:</strong>
+                        <ul style="margin-top: 10px; margin-left: 20px;">
+                            <li>Полный контроль над деньгами</li>
+                            <li>Нет KYC (знай своего клиента)</li>
+                            <li>Никто не может заблокировать аккаунт</li>
+                            <li>Возможность торговать любыми токенами</li>
+                        </ul>
+                    </div>
+
+                    <div class="danger-box">
+                        <strong>⚠️ Недостатки DEX:</strong>
+                        <ul style="margin-top: 10px; margin-left: 20px;">
+                            <li>Медленнее чем CEX</li>
+                            <li>Выше комиссии на газ (Ethereum)</li>
+                            <li>Меньше объёмы, хуже ликвидность</li>
+                            <li>Риск ошибки — деньги не вернёшь</li>
+                        </ul>
+                    </div>
+
+                    <div class="quiz-question">
+                        <p>❓ DEX отличается от CEX тем, что:</p>
+                        <div class="quiz-options">
+                            <button class="quiz-option" onclick="checkAnswer(2, 'correct')">✓ Вы торгуете напрямую через smart contracts</button>
+                            <button class="quiz-option" onclick="checkAnswer(2, 'incorrect')">✗ На DEX дешевле, чем на CEX</button>
+                            <button class="quiz-option" onclick="checkAnswer(2, 'incorrect')">✗ DEX быстрее чем CEX</button>
+                        </div>
+                    </div>
+
+                    <div class="btn-group">
+                        <button class="btn btn-secondary" onclick="prevLesson()">← Назад</button>
+                        <button class="btn btn-primary" onclick="nextLesson()">Далее →</button>
+                    </div>
+                </div>
+
+                <!-- LESSON 4: КРЕДИТОВАНИЕ -->
+                <div class="lesson" id="lesson-3">
+                    <h2>4. Кредитование & Займы 💰</h2>
+                    
+                    <p><strong>DeFi Lending</strong> — это когда вы даёте свои крипто другим и получаете проценты. Как банковский депозит, но децентрализованный.</p>
+
+                    <h3>Как это работает?</h3>
+                    <ul>
+                        <li><strong>Вы (Lender):</strong> Депозит 1 BTC → получаете 5% годовых</li>
+                        <li><strong>Он (Borrower):</strong> Берёт ваш BTC в кредит, платит проценты</li>
+                        <li><strong>Smart Contract:</strong> Автоматически распределяет проценты</li>
+                    </ul>
+
+                    <h3>Популярные Lending протоколы:</h3>
+                    <ul>
+                        <li><strong>Aave:</strong> Самая большая (TVL $10+B)</li>
+                        <li><strong>Compound:</strong> Первопроходец в DeFi lending</li>
+                        <li><strong>MakerDAO:</strong> Специалист по DAI</li>
+                    </ul>
+
+                    <h3>Механика кредита в DeFi:</h3>
+                    <div class="example-block">
+                        <h4>Пример: Aave кредит</h4>
+                        <p>1. Alice депозит 100,000 USDC</p>
+                        <p>2. Bob берёт кредит 50,000 USDC, залог 100,000 DAI</p>
+                        <p>3. Alice получает 4% годовых на 100,000 USDC</p>
+                        <p>4. Bob платит 7% годовых на 50,000 USDC</p>
+                        <p>5. Протокол берёт 3% разницу как комиссию</p>
+                    </div>
+
+                    <h3>Требование к залогу (Over-collateralization):</h3>
+                    <p>В DeFi вы не можете взять кредит без залога! Это потому что:</p>
+                    <ul>
+                        <li>Нет кредит-истории</li>
+                        <li>Нет проверки личности</li>
+                        <li>Это просто код, который не может проверить вашу репутацию</li>
+                    </ul>
+
+                    <div class="highlight-box">
+                        <strong>💡 Пример:</strong> Чтобы взять кредит на 1000 USDC, нужно залог 1500 USDC. Если цена залога упадёт, контракт автоматически ликвидирует позицию.
+                    </div>
+
+                    <h3>Процентные ставки в DeFi:</h3>
+                    <div class="table-wrap">
+                        <table>
+                            <tr>
+                                <th>Актив</th>
+                                <th>APY (Lender)</th>
+                                <th>APY (Borrower)</th>
+                            </tr>
+                            <tr>
+                                <td>ETH</td>
+                                <td>2-5%</td>
+                                <td>4-8%</td>
+                            </tr>
+                            <tr>
+                                <td>USDC</td>
+                                <td>3-6%</td>
+                                <td>5-10%</td>
+                            </tr>
+                            <tr>
+                                <td>DAI</td>
+                                <td>2-4%</td>
+                                <td>6-12%</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="success-box">
+                        <strong>✅ Плюсы:</strong>
+                        <ul style="margin-top: 10px; margin-left: 20px;">
+                            <li>Высокие проценты (vs банк)</li>
+                            <li>Быстрое получение кредита</li>
+                            <li>Прозрачность ставок</li>
+                            <li>Без кредит-истории</li>
+                        </ul>
+                    </div>
+
+                    <div class="danger-box">
+                        <strong>⚠️ Минусы:</strong>
+                        <ul style="margin-top: 10px; margin-left: 20px;">
+                            <li>Требуется залог (часто 150%+)</li>
+                            <li>Риск ликвидации при падении цены</li>
+                            <li>Очень волатильные ставки</li>
+                            <li>Риск smart contract хака</li>
+                        </ul>
+                    </div>
+
+                    <div class="quiz-question">
+                        <p>❓ В DeFi кредит даётся:</p>
+                        <div class="quiz-options">
+                            <button class="quiz-option" onclick="checkAnswer(3, 'correct')">✓ Только с залогом (over-collateralized)</button>
+                            <button class="quiz-option" onclick="checkAnswer(3, 'incorrect')">✗ Без залога, как в банке</button>
+                            <button class="quiz-option" onclick="checkAnswer(3, 'incorrect')">✗ С проверкой кредит-истории</button>
+                        </div>
+                    </div>
+
+                    <div class="btn-group">
+                        <button class="btn btn-secondary" onclick="prevLesson()">← Назад</button>
+                        <button class="btn btn-primary" onclick="nextLesson()">Далее →</button>
+                    </div>
+                </div>
+
+                <!-- LESSON 5: YIELD FARMING -->
+                <div class="lesson" id="lesson-4">
+                    <h2>5. Yield Farming 🌾</h2>
+                    
+                    <p><strong>Yield Farming</strong> — это предоставление ликвидности в пулы и получение высоких процентов. Это более агрессивная стратегия для заработка.</p>
+
+                    <h3>Основные понятия:</h3>
+                    <ul>
+                        <li><strong>Liquidity Pool:</strong> Пул с двумя токенами (например, ETH/USDC)</li>
+                        <li><strong>LP Token:</strong> Токен, который вы получаете, предоставив ликвидность</li>
+                        <li><strong>APY/APR:</strong> Годовой процент доходности</li>
+                        <li><strong>Swap Fee:</strong> Комиссия за торговлю в пуле (обычно 0.25-1%)</li>
+                    </ul>
+
+                    <h3>Как работает Yield Farming?</h3>
+                    <div class="example-block">
+                        <h4>Пример: ETH/USDC пул на Uniswap</h4>
+                        <p>1. Вы даёте 1 ETH ($2000) + 2000 USDC</p>
+                        <p>2. Получаете LP токены</p>
+                        <p>3. Каждый раз когда кто-то торгует в пуле → вы получаете комиссию</p>
+                        <p>4. При 100 сделках в день → вы 0.25% * 100 = большой доход</p>
+                        <p>5. Через год получили 20% APY на свой капитал</p>
+                    </div>
+
+                    <h3>Два источника дохода:</h3>
+                    <ol>
+                        <li><strong>Swap Fee:</strong> Комиссия за торговлю (0.01-1% в зависимости от пула)</li>
+                        <li><strong>Yield Reward:</strong> Дополнительные токены от протокола (специальные вознаграждения)</li>
+                    </ol>
+
+                    <h3>Где делать Yield Farming?</h3>
+                    <ul>
+                        <li><strong>Uniswap V3:</strong> Концентрированная ликвидность, высокие доходы</li>
+                        <li><strong>Curve Finance:</strong> Специалист по стейблкойнам (низкий риск)</li>
+                        <li><strong>SushiSwap:</strong> Альтернатива Uniswap с отличиями</li>
+                        <li><strong>Balancer:</strong> Пулы с более чем 2 токенами</li>
+                    </ul>
+
+                    <div class="highlight-box">
+                        <strong>📊 Примерные доходы:</strong>
+                        <ul style="margin-top: 10px; margin-left: 20px;">
+                            <li>Curve USDC/USDT: 3-5% APY (низкий риск)</li>
+                            <li>Uniswap ETH/USDC: 15-30% APY (средний риск)</li>
+                            <li>Новые пулы/монеты: 100%+ APY (ОЧЕНЬ ВЫСОКИЙ РИСК!)</li>
+                        </ul>
+                    </div>
+
+                    <h3>🚨 ГЛАВНЫЙ РИСК: Impermanent Loss (IL)</h3>
+                    <p>Это временная потеря стоимости при изменении цены токенов в пуле.</p>
+                    
+                    <div class="warning-box">
+                        <strong>⚠️ Пример IL:</strong>
+                        <ul style="margin-top: 10px; margin-left: 20px;">
+                            <li>Вы даёте 1 ETH ($2000) + 2000 USDC</li>
+                            <li>ETH растёт до $3000 (вы могли бы иметь $3000 если бы держали)</li>
+                            <li>Но в пуле цена реквалибруется → вы получаете 0.67 ETH + 3000 USDC</li>
+                            <li>Ваша позиция стоит $3010 (вместо $3000 в HODL)</li>
+                            <li>IL = потеря $990 потенциала! (хотя комиссии могут компенсировать)</li>
+                        </ul>
+                    </div>
+
+                    <h3>Как минимизировать IL?</h3>
+                    <ul>
+                        <li>✓ Выбирать пулы со стейблкойнами (USDC/USDT) → IL ~0%</li>
+                        <li>✓ Выбирать пулы с высокими комиссиями (0.5-1%) → компенсируют IL</li>
+                        <li>✓ Короткие периоды (когда APY высокий)</li>
+                        <li>✗ Избегать волатильных пар (BTC/ETH) → высокий IL</li>
+                    </ul>
+
+                    <div class="quiz-question">
+                        <p>❓ Impermanent Loss это:</p>
+                        <div class="quiz-options">
+                            <button class="quiz-option" onclick="checkAnswer(4, 'correct')">✓ Временная потеря стоимости при изменении цены в пуле</button>
+                            <button class="quiz-option" onclick="checkAnswer(4, 'incorrect')">✗ Постоянная потеря денег</button>
+                            <button class="quiz-option" onclick="checkAnswer(4, 'incorrect')">✗ Комиссия за торговлю</button>
+                        </div>
+                    </div>
+
+                    <div class="btn-group">
+                        <button class="btn btn-secondary" onclick="prevLesson()">← Назад</button>
+                        <button class="btn btn-primary" onclick="nextLesson()">Далее →</button>
+                    </div>
+                </div>
+
+                <!-- LESSON 6: РИСКИ -->
+                <div class="lesson" id="lesson-5">
+                    <h2>6. Риски в DeFi 🚨</h2>
+                    
+                    <p>DeFi это новая и волатильная сфера. Вот основные риски, которые нужно знать.</p>
+
+                    <h3>1. Smart Contract риски 🐛</h3>
+                    <ul>
+                        <li><strong>Ошибки в коде:</strong> Баги могут привести к потере денег</li>
+                        <li><strong>Reentrancy атаки:</strong> Хакеры могут повторно вызвать функцию</li>
+                        <li><strong>Overflow/Underflow:</strong> Математические ошибки с большими числами</li>
+                    </ul>
+
+                    <div class="danger-box">
+                        <strong>💥 Исторический пример:</strong> The DAO hack (2016) - потеря $50M из-за ошибки в контракте.
+                    </div>
+
+                    <h3>2. Рыночные риски 📉</h3>
+                    <ul>
+                        <li><strong>Волатильность:</strong> Цена может упасть на 50% за день</li>
+                        <li><strong>Ликвидация:</strong> Ваша позиция может быть закрыта при падении цены</li>
+                        <li><strong>Flash Loan атаки:</strong> Хакеры берут большие кредиты и манипулируют ценой</li>
+                    </ul>
+
+                    <h3>3. Протокольные риски ⚙️</h3>
+                    <ul>
+                        <li><strong>Rug Pull:</strong> Разработчики убегают с деньгами</li>
+                        <li><strong>Governance атака:</strong> Хакеры захватывают управление протоколом</li>
+                        <li><strong>Centralization:</strong> Не все DeFi действительно децентрализованы</li>
+                    </ul>
+
+                    <div class="warning-box">
+                        <strong>⚠️ Признаки Rug Pull:</strong>
+                        <ul style="margin-top: 10px; margin-left: 20px;">
+                            <li>Анонимный разработчик</li>
+                            <li>Нет аудита smart contract</li>
+                            <li>Обещают 1000%+ доход</li>
+                            <li>Нет блокировки ликвидности</li>
+                            <li>Быстрое объединение капитала</li>
+                        </ul>
+                    </div>
+
+                    <h3>4. Кастодиальные риски 🔑</h3>
+                    <ul>
+                        <li><strong>Потеря приватного ключа:</strong> Деньги потеряны навсегда</li>
+                        <li><strong>Фишинг:</strong> Подделанные сайты крадут ваши ключи</li>
+                        <li><strong>Malware:</strong> Вирусы могут украсть ваш кошелек</li>
+                    </ul>
+
+                    <h3>5. Регуляторные риски ⚖️</h3>
+                    <ul>
+                        <li><strong>Запрет DeFi:</strong> Некоторые страны запретили DeFi</li>
+                        <li><strong>Налоговые обязательства:</strong> Нужно платить налоги на доход</li>
+                        <li><strong>KYC требования:</strong> Некоторые биржи требуют KYC для вывода</li>
+                    </ul>
+
+                    <h3>Как защитить себя? ✅</h3>
+                    <div class="success-box">
+                        <ul>
+                            <li>✓ Начните с малого (не вкладывайте всё)</li>
+                            <li>✓ Используйте только аудированные протоколы (Aave, Uniswap, Curve)</li>
+                            <li>✓ Никогда не давайте никому приватный ключ</li>
+                            <li>✓ Используйте 2FA (двухфакторная аутентификация)</li>
+                            <li>✓ Проверяйте адреса перед отправкой денег</li>
+                            <li>✓ Изучайте риски каждого протокола перед входом</li>
+                            <li>✓ Диверсифицируйте ваше портфолио</li>
+                            <li>✓ Отслеживайте ликвидность и объёмы</li>
+                        </ul>
+                    </div>
+
+                    <h3>Матрица риск-доход в DeFi:</h3>
+                    <div class="table-wrap">
+                        <table>
+                            <tr>
+                                <th>Стратегия</th>
+                                <th>Риск</th>
+                                <th>Доход</th>
+                                <th>Рекомендация</th>
+                            </tr>
+                            <tr>
+                                <td>Curve USDC/USDT</td>
+                                <td>🟢 Очень низкий</td>
+                                <td>2-5%</td>
+                                <td>Начните отсюда</td>
+                            </tr>
+                            <tr>
+                                <td>Aave ETH ленд</td>
+                                <td>🟡 Низкий</td>
+                                <td>3-6%</td>
+                                <td>Хороший выбор</td>
+                            </tr>
+                            <tr>
+                                <td>Uniswap ETH/USDC</td>
+                                <td>🟠 Средний</td>
+                                <td>15-30%</td>
+                                <td>Опытным</td>
+                            </tr>
+                            <tr>
+                                <td>Новые токены</td>
+                                <td>🔴 Очень высокий</td>
+                                <td>100%+</td>
+                                <td>НЕ начинайте здесь!</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="highlight-box">
+                        <strong>💡 Главное правило DeFi:</strong> "Не вкладывай больше, чем можешь позволить себе потерять". DeFi это высокорисковое инвестирование.
+                    </div>
+
+                    <div class="quiz-question">
+                        <p>❓ Главная опасность DeFi это:</p>
+                        <div class="quiz-options">
+                            <button class="quiz-option" onclick="checkAnswer(5, 'correct')">✓ Все вышеперечисленное (контракты, рынок, регуляция)</button>
+                            <button class="quiz-option" onclick="checkAnswer(5, 'incorrect')">✗ Только волатильность цены</button>
+                            <button class="quiz-option" onclick="checkAnswer(5, 'incorrect')">✗ Только ошибки в коде</button>
+                        </div>
+                    </div>
+
+                    <div class="btn-group">
+                        <button class="btn btn-secondary" onclick="prevLesson()">← Назад</button>
+                        <button class="btn btn-primary" onclick="completeCourse()">✅ Завершить курс</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const lessons = document.querySelectorAll('.lesson');
+        const lessonBtns = document.querySelectorAll('.lesson-btn');
+        let currentLesson = 0;
+
+        function showLesson(index) {
+            if (index < 0 || index >= lessons.length) return;
+            
+            lessons.forEach(lesson => lesson.classList.remove('active'));
+            lessonBtns.forEach(btn => btn.classList.remove('active'));
+            
+            lessons[index].classList.add('active');
+            lessonBtns[index].classList.add('active');
+            
+            currentLesson = index;
+            updateProgress();
+            window.scrollTo(0, 0);
+        }
+
+        function nextLesson() {
+            if (currentLesson < lessons.length - 1) {
+                showLesson(currentLesson + 1);
+            }
+        }
+
+        function prevLesson() {
+            if (currentLesson > 0) {
+                showLesson(currentLesson - 1);
+            }
+        }
+
+        function updateProgress() {
+            const progress = ((currentLesson + 1) / lessons.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('progressText').textContent = `Урок ${currentLesson + 1} из ${lessons.length}`;
+        }
+
+        function checkAnswer(lesson, type) {
+            alert(type === 'correct' ? '✅ Верно!' : '❌ Неверно, попробуйте ещё раз');
+        }
+
+        function completeCourse() {
+            alert('🎉 Поздравляем! Вы завершили курс "Введение в DeFi"!\n\nТеперь вы готовы начать экспериментировать с реальными DeFi протоколами.\n\nСовет: начните с Curve Finance (самый низкий риск).');
+        }
+
+        lessonBtns.forEach((btn, index) => {
+            btn.addEventListener('click', () => showLesson(index));
+        });
+
+        updateProgress();
+    </script>
+</body>
+</html>
